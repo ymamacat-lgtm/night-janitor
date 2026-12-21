@@ -1,0 +1,9 @@
+node_modules/
+runs/
+_logs/
+.npm-cache/
+*.log
+.env
+!fixtures/**/.env
+_update-notifier-last-checked
+test/run-output/

@@ -1,0 +1,1 @@
+{"delayMs":1800000,"projects":[{"name":"clean-project","path":"fixtures/clean-project"},{"name":"missing-script","path":"fixtures/missing-script"},{"name":"license-mismatch","path":"fixtures/license-mismatch"},{"name":"env-committed","path":"fixtures/env-committed"},{"name":"stale-todo","path":"fixtures/stale-todo"}]}

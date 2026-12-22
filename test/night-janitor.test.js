@@ -37,3 +37,18 @@ test('runWorkflow on missing-script', async (t) => {
     assert.ok(result.findings.some(f => f.type === 'missing-script'));
     assert.ok(result.markdown.includes('missing-script'));
 });
+
+test('segmented run resumes and summary covers all projects', async () => {
+    const out = 'test/run-output-segmented';
+    await fs.rm(out, { recursive: true, force: true });
+    const first = await runQueue(['--queue', 'queue.example.json', '--out', out, '--delay-ms', '0', '--max-projects', '2']);
+    assert.strictEqual(first.complete, false);
+    const log1 = await fs.readFile(path.join(out, 'night-janitor.log'), 'utf-8');
+    assert.ok(log1.includes('Segment complete: 2/5'));
+    const second = await runQueue(['--queue', 'queue.example.json', '--out', out, '--delay-ms', '0', '--resume']);
+    assert.strictEqual(second.complete, true);
+    const summary = await fs.readFile(path.join(out, 'summary.md'), 'utf-8');
+    for (const name of ['clean-project','missing-script','license-mismatch','env-committed','stale-todo']) {
+        assert.ok(summary.includes(`- ${name}:`), `summary missing ${name}`);
+    }
+});

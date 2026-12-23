@@ -2,6 +2,14 @@
 
 Night Janitor is a tool for automating repository inspection and report generation. It uses a workflow defined by an inspector, reviewer, and reporter to analyze projects.
 
+## Night Shift Run — Results
+
+- **Demo video:** https://youtu.be/ND8SoRgYns4
+- **Run:** 8 projects audited in sequential scheduled segments with checkpoint resume, 22 Dec 2026 06.00–12.04 WIB (6h 4m wall clock, stated as segmented sessions, not one continuous process)
+- **Findings:** 6 total across 8 projects (night-janitor 3, missing-script 1, solana-longtail-radar 1, stellar-agent-allowance 1; clean-project, license-mismatch, env-committed, stale-todo clean)
+- **Evidence:** `runs/night5/` — 8 reports in `reports/`, `summary.md`, append-only `night-janitor.log` with ISO timestamps, `checkpoint.json`
+- **Quality gate:** SonarQube Cloud main Passed — https://sonarcloud.io/project/overview?id=ymamacat-lgtm_night-janitor
+
 ## Architecture
 - **Inspector Tool Step**: Collects information from the target project.
 - **Reviewer Agent Step**: Reviews the inspection results (uses live Gemini via `OMEGA_LIVE_MODEL` or scripted keyless mode).
